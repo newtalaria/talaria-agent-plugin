@@ -105,10 +105,10 @@ Closed loop: **get-started → instrument → observe → triage → verify-fix*
 
 | Method | Notes |
 | --- | --- |
-| **OAuth** (preferred) | Browser sign-in; scopes `mcp:read` / `mcp:write` / `mcp:keys` |
+| **OAuth** (preferred) | Browser sign-in; scopes `mcp:read` / `mcp:setup` / `mcp:operate` / `mcp:keys` (install default `mcp:read mcp:setup mcp:operate`; `mcp:keys` is opt-in) |
 | **Personal token** | Settings → Integrations; send as `Authorization: Bearer …` |
 
-Write includes read; keys includes write. Skills ask before any write tool.
+Setup and operate include read; keys is separate and opt-in. Skills ask before any write tool.
 
 **Do not** paste `tal_pk_…`, `tal_sk_…`, or `tal_mon_…` tokens into MCP clients.
 

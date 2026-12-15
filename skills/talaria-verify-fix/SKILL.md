@@ -2,7 +2,7 @@
 name: talaria-verify-fix
 description: >-
   Check whether a Talaria fix held after a release: list_releases / get_release,
-  optional wait_for_event or search_events, then verify_fix, then optional
+  optional wait_for_event or query, then verify_fix, then optional
   update_issue_status. Use when the user asks if a fix shipped, whether an
   issue regressed, “did release X stop the errors?”, or to close the
   agentic loop after a PR merge — not for first-time connection
@@ -51,7 +51,7 @@ If the version is missing → stop; ask which release to check
 
 | Need | Tool |
 | --- | --- |
-| One-shot check | `search_events` with `projectId`, `issueId`, optional `release`, `from` / `to` |
+| One-shot check | `query` with `signal: events`, `projectId`, a filter on `issueId`, optional `release`, `from` / `to` |
 | Bounded wait after ship | `wait_for_event` with required `since` (ISO-8601 ship time), optional `issueId`, `release`, `environment`, `timeoutSeconds` (default 15, max 30) |
 
 `wait_for_event` returns `matched` or `timed_out`. Re-call if you need another

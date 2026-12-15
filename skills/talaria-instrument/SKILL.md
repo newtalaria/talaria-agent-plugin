@@ -18,7 +18,7 @@ guessing SDK APIs. Follow the public playbook at `agents/add-talaria`.
 
 ## Must not
 
-- Do not call `setup_project`, `create_project`, `create_api_key`, or
+- Do not call `setup_project`, `create_api_key`, or
   `send_test_event` until the user explicitly agrees to that step.
 - Do not invent project IDs, org IDs, or SDK package names.
 - Do not commit ingest keys (`tal_sk_…`, `tal_pk_…`) or paste them into chat after the
@@ -34,7 +34,9 @@ guessing SDK APIs. Follow the public playbook at `agents/add-talaria`.
 ## Prerequisites
 
 - Talaria MCP connected with install scopes ideally including `mcp:read`,
-  `mcp:write`, and `mcp:keys` (Instrument needs keys + test event).
+  `mcp:setup` and `mcp:operate` (the install default). Instrument needs
+  `mcp:setup` for project setup and the test event; `mcp:keys` is opt-in and
+  only needed to mint secret keys.
 - If tools are missing → hand off to `talaria-get-started` / reconnect auth.
 
 ## Steps
@@ -64,7 +66,7 @@ guessing SDK APIs. Follow the public playbook at `agents/add-talaria`.
 ### 4. Bootstrap after yes
 
 - Prefer `setup_project` with `confirmed: true` and `name` or `projectId`
-  over separate `create_project` + `create_api_key` when that matches the
+  rather than separate project and key steps when that matches the
   playbook / tool schema.
 - Development key only from this path (`tal_pk_dev_…` or `tal_sk_dev_…` style).
   If they need `releases:write` for source maps, that is a **second** `create_api_key` after a separate ask
@@ -76,7 +78,7 @@ guessing SDK APIs. Follow the public playbook at `agents/add-talaria`.
 
 - Prefer `send_test_event` when the user asked for a first event and scopes
   allow it; otherwise run the app to emit.
-- Confirm with `search_issues` and/or `wait_for_event` / `search_events`
+- Confirm with `search_issues` and/or `wait_for_event` / `query` (`signal: events`)
   using the real `projectId` — never invent events on timeout.
 - Include `dashboardUrl` when present.
 - Use `environment: development` in search/wait calls to find development key
