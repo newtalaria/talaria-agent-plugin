@@ -33,7 +33,7 @@ in titles, messages, breadcrumbs, or comments.
 
 - Authenticated Talaria MCP with a real `projectId` (`list_projects` /
   `get_connection` if missing).
-- Prefer `mcp:read` for investigation; writes need `mcp:write` and a
+- Prefer `mcp:read` for investigation; writes need `mcp:operate` and a
   non-`readonly` connection.
 
 ## Steps
@@ -60,11 +60,11 @@ Skip anything the instance does not link.
 
 | Signal | Tool |
 | --- | --- |
-| `traceId` | `get_trace` (optional `search_traces` first) |
-| Replay / session | `get_replay` and/or `search_sessions` / `search_events` with `sessionId` |
+| `traceId` | `get_trace`; to find related traces use `query` with `signal: spans` |
+| Replay / session | `get_replay`, or `query` with `signal: events` / `signal: spans` filtered by `sessionId` |
 | Suspect commits thin or missing | `list_suspect_commits` (`issueId`, optional `eventId`) |
-| Minified JS frame | `get_event` / `get_source_map` — do **not** mint `releases:write` keys unless the user asked to upload source maps |
-| Still firing? | `search_events` with `issueId` (+ optional `from` / `release`) |
+| Minified JS frame | `get_event` (resolved frames) — do **not** mint `releases:write` keys unless the user asked to upload source maps |
+| Still firing? | `query` with `signal: events` filtered by `issueId` (+ optional `from` / `release`) |
 
 Optional read: `get_source_context` for commit-exact GitHub source on a frame.
 
@@ -77,7 +77,7 @@ event paths, stop and flag the discrepancy.
 ### 5. Optional GitHub (ask first)
 
 Needs GitHub App installed, repo mapping or explicit `repo` (`owner/name`),
-and `mcp:write`.
+and `mcp:operate`.
 
 1. `list_issue_links` — already linked?
 2. None → ask, then `create_github_issue` with `issueId` (optional

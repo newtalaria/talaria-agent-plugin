@@ -40,11 +40,11 @@ server URL.
 
 ### 2. Cheap orient
 
-1. Call `get_connection` — note organisation, scopes (`mcp:read` /
-   `mcp:write` / `mcp:keys`), and whether the connection is read-only.
+1. Call `get_connection` — note organisation, scopes (`mcp:read`, `mcp:setup`,
+   `mcp:operate`, `mcp:keys`), and whether the connection is read-only.
 2. Call `list_projects` — pick the real `projectId` the user cares about.
    If several match, ask which one. Never invent a UUID.
-3. Optional: `search_docs` or `list_docs` then `get_doc` for install /
+3. Optional: `search_docs` then `get_doc` for install /
    MCP guides when the user is new.
 
 ### 3. Smoke read (pick one)
@@ -67,12 +67,12 @@ Stop after a successful smoke. Offer next skills by name only:
 | Symptom | What to do |
 | --- | --- |
 | Auth / 401 | Re-auth OAuth or refresh personal token; never ask them to paste an ingest key |
-| Empty projects | They may be on the wrong org — ask before `switch_organization` (needs write) |
+| Empty projects | They may be on the wrong org — ask before `switch_organization` |
 | Tool missing | Scope or `?toolsets=` / `?readonly=true` may hide it — explain; do not invent the tool |
 | Billing block | `get_connection` / docs tools may still work; say transfer is blocked, do not guess plans |
 
 ## Done when
 
 You have a real `projectId`, one successful read (`search_issues` or
-`list_docs` / `search_docs` / `get_doc`), and a one-line summary of what the user can do next — without
+`search_docs` / `get_doc`), and a one-line summary of what the user can do next — without
 having written anything they did not ask for.

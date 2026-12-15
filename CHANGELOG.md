@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — unreleased (release at the v2 deploy)
+
+### Changed
+
+- Skills and README target the Talaria v2 MCP (54 tools): `query` (with `signal`) replaces `search_events`, `search_traces`, `search_logs` and `search_sessions`; `get_project` stats replaces `get_project_stats`; `list_docs`, `create_project` and `get_source_map` are gone. Scopes are `mcp:read`, `mcp:setup`, `mcp:operate`, `mcp:keys` (`mcp:write` no longer exists).
+- `scripts/mcp-tools.json` re-synced to the 54-tool inventory (new_talaria main 7fb372b); removed v1 names are listed as deprecated so the check fails on them.
+
 ## 0.3.0 — 2026-10-31
 
 ### Changed
